@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Home</title>
+</head>
+<body>
+
+<h2 id="message"></h2>
+
+<a href="/signup.html">Signup</a>
+<a href="/login.html">Login</a>
+
+<script>
+    const params = new URLSearchParams(window.location.search)
+    const msg = params.get("msg")
+    const message = document.getElementById("message")
+
+    if (msg === "signup_success") {
+        message.innerText = "✅ Signup Successful"
+    } else if (msg === "login_success") {
+        message.innerText = "✅ Login Successful"
+    } else if (msg === "login_failed") {
+        message.innerText = "❌ Invalid Credentials"
+    } else if (msg === "user_exists") {
+        message.innerText = "⚠️ Email already registered"
+    }
+</script>
+
+</body>
+</html>
